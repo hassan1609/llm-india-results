@@ -17,7 +17,7 @@ Financial-statement extraction is well studied for **US 10-K filings**: FinQA/TA
 | Fields | revenue from operations, total income, profit before tax, net profit, basic EPS, diluted EPS (current-quarter column) |
 | Scoring (`finres/score.py`) | correct (±0.5%), scale error (10², 10³, 10⁵, 10⁶, 10⁷), wrong period, wrong nature (standalone ↔ consolidated), sign error, missing, other |
 | Ablation | **open-book** (PDF text) vs. **closed-book** (no document): the closed-book run measures memorisation, split by filing date vs. training cutoff |
-| Models | `claude_cli`, `codex_cli`, `gemini_cli` (subscriptions) or any API provider in `eval/llm.py` |
+| Models | `claude_cli`, `codex_cli`, `antigravity_cli` (or `gemini_cli`) (subscriptions) or any API provider in `eval/llm.py` |
 
 ## Data collection (manual, ~1 day)
 

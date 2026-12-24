@@ -19,7 +19,7 @@ tolerance: 0.005        # 0.5% relative error counts as correct
 models:
   claude: {provider: claude_cli, model: default}
   codex:  {provider: codex_cli,  model: default}
-  gemini: {provider: gemini_cli, model: default}
+  gemini: {provider: antigravity_cli, model: default}   # Gemini via Antigravity (agy); gemini_cli also works
 
 run:
   modes: [open_book, closed_book]   # closed_book = no document, tests memorisation
