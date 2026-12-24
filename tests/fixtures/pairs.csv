@@ -1,0 +1,3 @@
+company,symbol,quarter_end,nature,results_pdf,xbrl
+Demo Industries,DEMO,2026-09-30,consolidated,tests/fixtures/DEMO_results.txt,tests/fixtures/DEMO_consolidated.xml
+Demo Industries,DEMO,2026-09-30,standalone,tests/fixtures/DEMO_results.txt,tests/fixtures/DEMO_standalone.xml

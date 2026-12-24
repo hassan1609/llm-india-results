@@ -1,0 +1,7 @@
+openai>=1.40
+anthropic>=0.40
+pyyaml>=6.0
+pandas>=2.0
+pdfplumber>=0.11
+python-dotenv>=1.0
+pytest>=8.0

@@ -1,0 +1,28 @@
+# One row per filing in data/pairs.csv:
+#   company,symbol,quarter_end,nature,results_pdf,xbrl
+#   e.g. Infosys,INFY,2026-09-30,consolidated,data/raw/INFY_Q2FY27.pdf,data/raw/INFY_Q2FY27_consolidated.xml
+pairs: data/pairs.csv
+
+# Fields asked for (current-quarter column). Each lists candidate XBRL element names
+# (local names, case-insensitive). Check them on your first real file with
+#   python -m scripts.inspect_xbrl data/raw/<file>.xml
+fields:
+  revenue_from_operations: [RevenueFromOperations]
+  total_income: [Income, TotalIncome]
+  profit_before_tax: [ProfitBeforeTax, ProfitLossBeforeTax]
+  net_profit: [ProfitLossForPeriod, ProfitLossForThePeriod, ProfitLossForPeriodFromContinuingOperations]
+  basic_eps: [BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations, BasicEarningsLossPerShareFromContinuingOperations, BasicEarningsPerShare]
+  diluted_eps: [DilutedEarningsLossPerShareFromContinuingAndDiscontinuedOperations, DilutedEarningsLossPerShareFromContinuingOperations, DilutedEarningsPerShare]
+
+tolerance: 0.005        # 0.5% relative error counts as correct
+
+models:
+  claude: {provider: claude_cli, model: default}
+  codex:  {provider: codex_cli,  model: default}
+  gemini: {provider: gemini_cli, model: default}
+
+run:
+  modes: [open_book, closed_book]   # closed_book = no document, tests memorisation
+  repeats: 1
+  max_tokens: 2000
+  max_pages: 12
