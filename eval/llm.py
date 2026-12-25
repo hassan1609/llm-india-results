@@ -338,8 +338,10 @@ def _anthropic_parts(user: str | list[dict[str, Any]]) -> Any:
 def _mock_reply(system: str, user: Any) -> str:
     """A fixed, schema-valid answer so pipelines can be tested offline."""
     s = system.lower()
-    if "embedded c developer" in s:
-        return "```c\n#include \"task.h\"\n/* mock: no implementation */\n```"
+    if "indian listed company" in s:
+        # one answer per error class, matched to tests/fixtures (DEMO, consolidated)
+        return json.dumps({"unit_in_document": "lakhs", "revenue_from_operations": 12345.60, "total_income": 1250000000,
+                           "profit_before_tax": 190000000, "net_profit": 135000000, "basic_eps": -8.42, "diluted_eps": None})
     if "embedded rtos" in s:
         return json.dumps(
             {
